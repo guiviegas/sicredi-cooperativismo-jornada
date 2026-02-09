@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooperativismo na Jornada | Pulsar × Sicredi</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,400;1,700;1,900&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================== RESET ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ==================== VARIABLES ==================== */
+        :root {
+            --verde-sicredi: #3FA110;
+            --verde-escuro: #146E37;
+            --branco: #FFFFFF;
+            --neutro-claro: #D7E6C8;
+            --amarelo: #FFCD00;
+
+            --font-heading: 'Exo 2', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==================== BASE ==================== */
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--branco);
+            background: #0a1e0d;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ==================== SCROLL CONTAINER ==================== */
+        .scroll-container {
+            width: 100%;
+            height: 100vh;
+            overflow-y: scroll;
+            overflow-x: hidden;
+            scroll-snap-type: y mandatory;
+            scroll-padding: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .scroll-container::-webkit-scrollbar {
+            width: 0;
+            display: none;
+        }
+
+        /* ==================== SCREEN ==================== */
+        .screen {
+            width: 100%;
+            height: 100vh;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            padding: 60px 40px;
+            flex-shrink: 0;
+        }
+
+        .screen-content {
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Background variations */
+        .screen:nth-child(odd) { background: linear-gradient(135deg, #0a1e0d 0%, #1a3a25 100%); }
+        .screen:nth-child(even) { background: linear-gradient(135deg, #0d2415 0%, #0a1e0d 100%); }
+        .screen-hero { background: radial-gradient(circle at 30% 50%, rgba(63, 161, 16, 0.15) 0%, transparent 50%), linear-gradient(135deg, #0a1e0d 0%, #1a3a25 100%); }
+        .screen-investimento { background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-sicredi) 100%); }
+
+        /* ==================== FIXED UI ==================== */
+        .logo {
+            position: fixed;
+            top: 28px;
+            left: 40px;
+            z-index: 1000;
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--verde-sicredi);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.3s var(--ease);
+        }
+
+        .logo span {
+            color: var(--branco);
+            font-weight: 300;
+        }
+
+        .nav-dots {
+            position: fixed;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s var(--ease);
+            position: relative;
+            /* Larger touch target for mobile */
+            padding: 8px;
+            margin: -8px;
+        }
+
+        .nav-dot:hover { background: rgba(63, 161, 16, 0.5); transform: scale(1.3); }
+        .nav-dot.active { background: var(--verde-sicredi); transform: scale(1.4); }
+
+        .nav-dot::before {
+            content: attr(data-label);
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s var(--ease);
+            font-family: var(--font-body);
+        }
+
+        .nav-dot:hover::before { opacity: 1; }
+
+        /* ==================== TYPOGRAPHY ==================== */
+        .screen-number {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--verde-sicredi);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+            opacity: 0.7;
+        }
+
+        h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(42px, 6.5vw, 70px);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 28px;
+            font-style: italic;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(32px, 5.5vw, 56px);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            font-style: italic;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-family: var(--font-heading);
+            font-size: clamp(22px, 3.8vw, 36px);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, var(--verde-sicredi), var(--amarelo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: clamp(18px, 2.5vw, 24px);
+            color: var(--neutro-claro);
+            line-height: 1.6;
+            margin: 0 auto 28px;
+            max-width: 750px;
+            font-weight: 400;
+        }
+
+        .body-text {
+            font-size: clamp(17px, 2.2vw, 21px);
+            color: var(--neutro-claro);
+            line-height: 1.7;
+            max-width: 680px;
+            margin: 0 auto 22px;
+            font-weight: 400;
+        }
+
+        .big-number {
+            font-family: var(--font-heading);
+            font-size: clamp(48px, 12vw, 120px);
+            font-weight: 900;
+            color: var(--verde-sicredi);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        /* ==================== COMPONENTS ==================== */
+        .badge {
+            display: inline-block;
+            padding: 7px 22px;
+            background: rgba(63, 161, 16, 0.2);
+            border: 1px solid rgba(63, 161, 16, 0.4);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--verde-sicredi);
+            margin-bottom: 22px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 32px auto 0;
+            max-width: 800px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 32px auto 0;
+            max-width: 850px;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: all 0.3s var(--ease);
+        }
+
+        .box:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--verde-sicredi);
+            transform: translateY(-4px);
+        }
+
+        .box h4 {
+            font-family: var(--font-heading);
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 11px;
+            color: var(--verde-sicredi);
+            line-height: 1.3;
+        }
+
+        .box p {
+            font-size: 15px;
+            color: var(--neutro-claro);
+            line-height: 1.65;
+            font-weight: 400;
+        }
+
+        .box-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--verde-sicredi);
+            stroke: var(--verde-sicredi);
+        }
+
+        .list-clean {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 24px auto;
+        }
+
+        .list-clean li {
+            padding: 14px 0 14px 38px;
+            position: relative;
+            font-size: clamp(17px, 2.1vw, 20px);
+            color: var(--neutro-claro);
+            line-height: 1.65;
+        }
+
+        .list-clean li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--verde-sicredi);
+            font-weight: 900;
+            font-size: 22px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 28px 24px;
+            backdrop-filter: blur(10px);
+            max-width: 650px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px 16px;
+            text-align: center;
+            transition: all 0.3s var(--ease);
+        }
+
+        .team-card:hover {
+            border-color: var(--verde-sicredi);
+            transform: translateY(-4px);
+        }
+
+        .team-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--verde-sicredi), var(--verde-escuro));
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--branco);
+        }
+
+        .team-name {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .team-role {
+            font-size: 13px;
+            color: var(--verde-sicredi);
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .team-bio {
+            font-size: 14px;
+            color: var(--neutro-claro);
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 52px;
+            background: linear-gradient(135deg, var(--verde-sicredi), var(--verde-escuro));
+            color: var(--branco);
+            border: none;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.3s var(--ease);
+            text-decoration: none;
+            margin-top: 28px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(63, 161, 16, 0.3);
+        }
+
+        .optional-border {
+            border: 2px dashed var(--verde-sicredi);
+            border-radius: 20px;
+            padding: 40px 32px;
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .optional-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--verde-sicredi);
+            color: var(--branco);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: var(--neutro-claro);
+            opacity: 0.5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        .scroll-hint::after {
+            content: '↓';
+            font-size: 20px;
+            color: var(--verde-sicredi);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .screen {
+                padding: 50px 20px;
+                min-height: 100vh;
+            }
+
+            .screen-content {
+                max-width: 100%;
+            }
+
+            .logo {
+                left: 20px;
+                top: 20px;
+                font-size: 14px;
+            }
+
+            .nav-dots {
+                right: 20px;
+                gap: 8px;
+            }
+
+            .nav-dot {
+                width: 8px;
+                height: 8px;
+            }
+
+            .nav-dot::before {
+                display: none; /* Hide labels on mobile */
+            }
+
+            h1 {
+                font-size: clamp(32px, 8vw, 48px) !important;
+                line-height: 1.2;
+                margin-bottom: 20px;
+            }
+
+            h2 {
+                font-size: clamp(26px, 7vw, 40px) !important;
+                line-height: 1.2;
+                margin-bottom: 16px;
+            }
+
+            h3 {
+                font-size: clamp(20px, 5vw, 28px) !important;
+            }
+
+            .subtitle {
+                font-size: 16px !important;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+
+            .body-text {
+                font-size: 15px !important;
+                line-height: 1.6;
+                margin-bottom: 16px;
+            }
+
+            .screen-number {
+                font-size: 11px;
+                margin-bottom: 16px;
+            }
+
+            .badge {
+                font-size: 11px;
+                padding: 6px 16px;
+                margin-bottom: 16px;
+            }
+
+            .big-number {
+                font-size: clamp(40px, 10vw, 80px) !important;
+                margin-bottom: 10px;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin-top: 24px;
+            }
+
+            .box {
+                padding: 16px 14px;
+            }
+
+            .box h4 {
+                font-size: 14px;
+                margin-bottom: 6px;
+            }
+
+            .box p {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .card {
+                padding: 20px 16px;
+            }
+
+            .team-card {
+                padding: 20px 14px;
+            }
+
+            .team-avatar {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+
+            .team-name {
+                font-size: 15px;
+            }
+
+            .team-role {
+                font-size: 11px;
+            }
+
+            .team-bio {
+                font-size: 12px;
+            }
+
+            .list-clean li {
+                font-size: 14px;
+                padding: 10px 0 10px 32px;
+            }
+
+            .list-clean li::before {
+                font-size: 18px;
+            }
+
+            .cta-button {
+                padding: 14px 40px;
+                font-size: 16px;
+                margin-top: 20px;
+            }
+
+            .optional-border {
+                padding: 32px 20px;
+            }
+
+            .optional-badge {
+                font-size: 10px;
+                padding: 5px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .screen {
+                padding: 40px 16px;
+            }
+
+            h1 {
+                font-size: 28px !important;
+            }
+
+            h2 {
+                font-size: 24px !important;
+            }
+
+            .subtitle, .body-text {
+                font-size: 14px !important;
+            }
+
+            .grid-2, .grid-3 {
+                gap: 10px;
+            }
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .screen-content > * {
+            animation: fadeInUp 0.6s var(--ease) backwards;
+        }
+
+        .screen-content > *:nth-child(1) { animation-delay: 0.1s; }
+        .screen-content > *:nth-child(2) { animation-delay: 0.2s; }
+        .screen-content > *:nth-child(3) { animation-delay: 0.3s; }
+        .screen-content > *:nth-child(4) { animation-delay: 0.4s; }
+        .screen-content > *:nth-child(5) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+
+    <!-- LOGO -->
+    <div class="logo">PULSAR <span>× SICREDI</span></div>
+
+    <!-- NAVIGATION -->
+    <div class="nav-dots" id="nav-dots"></div>
+
+    <!-- SCROLL CONTAINER -->
+    <div class="scroll-container" id="scroll-container">
+
+        <!-- 01: HERO -->
+        <section class="screen screen-hero" data-nav="Início">
+            <div class="screen-content">
+                <div class="badge">Proposta Estratégica 2026</div>
+                <h1>Integrando o <span class="highlight">Cooperativismo</span> na Experiência do Colaborador</h1>
+                <p class="subtitle">Construindo uma experiência onde o cooperativismo seja vivido em cada momento, gerando impacto mensurável no negócio.</p>
+            </div>
+        </section>
+
+        <!-- 02: BIG IDEA -->
+        <section class="screen" data-nav="Visão">
+            <div class="screen-content">
+                <div class="screen-number">A Visão</div>
+                <div style="width: 64px; height: 64px; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center;">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%; fill: none; stroke: var(--verde-sicredi);">
+                        <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2>Um projeto estratégico<br>e mensurável</h2>
+                <p class="body-text">Desenhando <strong>touchpoints estratégicos</strong> para que o cooperativismo seja entendido, sentido e vivenciado ao longo de toda a jornada do colaborador.</p>
+                <p class="body-text">Um modelo de trabalho colaborativo, com fluxos claros e entregas tangíveis a cada trimestre.</p>
+            </div>
+        </section>
+
+        <!-- 03: DESAFIO -->
+        <section class="screen" data-nav="Desafio">
+            <div class="screen-content">
+                <div class="screen-number">O Desafio</div>
+                <div style="width: 64px; height: 64px; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center;">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%; fill: none; stroke: var(--amarelo);">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2>Como tornar o cooperativismo vivido além da Integração?</h2>
+                <ul class="list-clean">
+                    <li>Tangibilizar cooperativismo nas funções do dia a dia</li>
+                    <li>Comunicar o modelo de negócio de forma clara</li>
+                    <li>Conectar áreas (DC, P&C, Negócios)</li>
+                    <li>Impactar toda a jornada do colaborador no Sicredi</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 04: JORNADA -->
+        <section class="screen" data-nav="Jornada">
+            <div class="screen-content">
+                <div class="screen-number">A Jornada</div>
+                <h2>A Jornada do Colaborador Sicredi</h2>
+                <p class="subtitle">Colaboradores constroem carreiras longas no Sicredi. Como garantir que o cooperativismo seja vivido ao longo de toda essa jornada?</p>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4>Antes de ser colaborador</h4>
+                        <p>Seleção e primeiros inputs</p>
+                    </div>
+                    <div class="box">
+                        <h4>Onboarding</h4>
+                        <p>Integração cooperativista</p>
+                    </div>
+                    <div class="box">
+                        <h4>Tempo de vida</h4>
+                        <p>Desenvolvimento contínuo</p>
+                    </div>
+                    <div class="box">
+                        <h4>Touchpoints chave</h4>
+                        <p>Momentos de maior impacto</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05: ABORDAGEM -->
+        <section class="screen" data-nav="Abordagem">
+            <div class="screen-content">
+                <div class="screen-number">Metodologia</div>
+                <h2>Construção em Ciclos Trimestrais</h2>
+                <p class="subtitle">Entregas tangíveis a cada 3 meses, com flexibilidade para ajustes estratégicos baseados em aprendizados.</p>
+                <div class="grid-3">
+                    <div class="box">
+                        <div class="big-number" style="font-size: 48px;">Q1</div>
+                        <h4>Deep Dive</h4>
+                        <p>Mapeamento estratégico e priorização</p>
+                    </div>
+                    <div class="box">
+                        <div class="big-number" style="font-size: 48px;">Q2</div>
+                        <h4>Desenvolvimento</h4>
+                        <p>Soluções tangíveis implementáveis</p>
+                    </div>
+                    <div class="box">
+                        <div class="big-number" style="font-size: 48px;">Q3/Q4</div>
+                        <h4>Expansão</h4>
+                        <p>Novos públicos e escala</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06: CICLO 1 -->
+        <section class="screen" data-nav="Ciclo 1">
+            <div class="screen-content">
+                <div class="screen-number">Ciclo 1 — Q1 2026</div>
+                <h2>Deep Dive na Jornada</h2>
+                <div class="badge">Fevereiro - Março • 6-8 semanas</div>
+                <p class="body-text">Um mergulho na jornada do colaborador de maneira ampla, desde antes da pessoa ser colaboradora até o tempo de vida estendido.</p>
+                <div class="card" style="margin-top: 24px;">
+                    <ul class="list-clean">
+                        <li>Mapear a jornada do colaborador e touchpoints possíveis</li>
+                        <li>Levantar onde cooperativismo pode ser incluído</li>
+                        <li>Criar recomendações e priorizar para Ciclo 2</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07: CICLO 1 ENTREGAS -->
+        <section class="screen" data-nav="Entregas 1">
+            <div class="screen-content">
+                <div class="screen-number">Ciclo 1 — Entregas</div>
+                <h2>Recomendações + Priorização</h2>
+                <div class="grid-2" style="margin-top: 32px;">
+                    <div class="box">
+                        <div class="box-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h4 style="font-size: 19px;">Mapa da Jornada</h4>
+                        <p style="font-size: 17px;">Mapeamento completo da jornada do colaborador com todos os touchpoints identificados e categorizados</p>
+                    </div>
+                    <div class="box">
+                        <div class="box-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h4 style="font-size: 19px;">Recomendações Estratégicas</h4>
+                        <p style="font-size: 17px;">Documento detalhado com o que incluir, como incluir e em quais touchpoints atuar</p>
+                    </div>
+                    <div class="box">
+                        <div class="box-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h4 style="font-size: 19px;">Matriz de Priorização</h4>
+                        <p style="font-size: 17px;">Touchpoints ranqueados por impacto e viabilidade, com roadmap claro para Ciclo 2</p>
+                    </div>
+                    <div class="box">
+                        <div class="box-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h4 style="font-size: 19px;">Estratégia de Públicos</h4>
+                        <p style="font-size: 17px;">Definição dos 3 públicos prioritários para Ciclo 2 e visão de expansão para Q3/Q4</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 08: CICLO 2 -->
+        <section class="screen" data-nav="Ciclo 2">
+            <div class="screen-content">
+                <div class="screen-number">Ciclo 2 — Q2 2026</div>
+                <h2>Desenvolvimento de Soluções</h2>
+                <div class="badge">Abril - Junho • 12 semanas</div>
+                <p class="body-text">Com base nas priorizações do Ciclo 1, desenvolvemos <strong>ações concretas, iniciativas tangíveis e soluções tecnológicas</strong> para os touchpoints estratégicos.</p>
+                <p class="body-text">Entregamos desde quick wins implementáveis imediatamente até conceitos estratégicos validados e prontos para escalar.</p>
+            </div>
+        </section>
+
+        <!-- 09: PÚBLICOS -->
+        <section class="screen" data-nav="Públicos">
+            <div class="screen-content">
+                <div class="screen-number">Ciclo 2 — Públicos Prioritários</div>
+                <h2>Foco Estratégico em 3 Públicos</h2>
+                <p class="subtitle">Iniciamos com os públicos de maior impacto no negócio e na disseminação cultural.</p>
+                <div class="grid-3" style="margin-top: 32px;">
+                    <div class="box">
+                        <div class="big-number" style="font-size: 56px;">01</div>
+                        <h4>Negócios</h4>
+                        <p>Instrumentalizar Gerentes de Agência e times comerciais para utilizarem o cooperativismo como diferencial competitivo e abordagem comercial estratégica</p>
+                    </div>
+                    <div class="box">
+                        <div class="big-number" style="font-size: 56px;">02</div>
+                        <h4>Desenvolvimento Cooperativismo</h4>
+                        <p>Apoiar o time de DC a dar potência para suas ações de forma estratégica, conectando iniciativas com P&C e estabelecendo seu papel como catalisador</p>
+                    </div>
+                    <div class="box">
+                        <div class="big-number" style="font-size: 56px;">03</div>
+                        <h4>Pessoas & Cultura</h4>
+                        <p>Tornar o time de P&C incentivador do tema, fomentando iniciativas de aprendizagem e conectando cooperativismo às suas soluções de gestão</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10: MODELO DE TRABALHO -->
+        <section class="screen" data-nav="Modelo">
+            <div class="screen-content">
+                <div class="screen-number">Modelo de Trabalho</div>
+                <h2>Colaboração com Times Sicredi</h2>
+                <p class="subtitle">Trabalhamos de forma integrada respeitando os processos e áreas existentes.</p>
+                <div class="grid-2" style="margin-top: 32px;">
+                    <div class="card">
+                        <h4 style="color: var(--verde-sicredi); margin-bottom: 12px;">Processos Estabelecidos</h4>
+                        <p style="color: var(--neutro-claro); font-size: 14px;">Recomendações estratégicas para áreas com processos definidos</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: var(--verde-sicredi); margin-bottom: 12px;">Novas Iniciativas</h4>
+                        <p style="color: var(--neutro-claro); font-size: 14px;">Desenvolvimento e implementação de soluções inéditas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11: CICLOS 3-4 -->
+        <section class="screen" data-nav="Ciclos 3-4">
+            <div class="screen-content">
+                <div class="screen-number">Continuidade</div>
+                <h2>Expansão ao Longo de 2026</h2>
+                <p class="subtitle">O projeto pode evoluir ao longo do ano, ampliando públicos e aprofundando iniciativas.</p>
+                <div class="grid-2" style="margin-top: 32px;">
+                    <div class="card">
+                        <h4 style="color: var(--verde-sicredi); margin-bottom: 8px;">Q3 2026 • Julho-Setembro</h4>
+                        <p style="color: var(--neutro-claro); font-size: 14px; line-height: 1.6;">Expansão para Gerência Média e evolução contínua das iniciativas implementadas</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: var(--verde-sicredi); margin-bottom: 8px;">Q4 2026 • Outubro-Dezembro</h4>
+                        <p style="color: var(--neutro-claro); font-size: 14px; line-height: 1.6;">Foco em Backoffice, consolidação do ano e planejamento estratégico 2027</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12: EQUIPE -->
+        <section class="screen" data-nav="Equipe">
+            <div class="screen-content">
+                <div class="screen-number">Time Pulsar</div>
+                <h2>Equipe Dedicada</h2>
+                <p class="subtitle">3 pessoas fixas + 1 especialista rotativo</p>
+                <div class="grid-3" style="margin-top: 32px;">
+                    <div class="team-card">
+                        <div class="team-avatar">GV</div>
+                        <div class="team-name">Guilherme Viegas</div>
+                        <div class="team-role">Estrategista</div>
+                        <p class="team-bio">Co-founder Pulsar. Netweaver e facilitador.</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">RM</div>
+                        <div class="team-name">Renan Monticelli</div>
+                        <div class="team-role">Designer de Serviço</div>
+                        <p class="team-bio">Especialista em jornadas e experiências.</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">F</div>
+                        <div class="team-name">Fernanda</div>
+                        <div class="team-role">Gestora de Projetos</div>
+                        <p class="team-bio">Fazedora e facilitadora de entregas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13: INVESTIMENTO -->
+        <section class="screen screen-investimento" data-nav="Investimento">
+            <div class="screen-content">
+                <div class="screen-number" style="color: rgba(255,255,255,0.5);">Investimento</div>
+                <h2>R$ 380.000</h2>
+                <div class="badge" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: var(--branco);">Ciclos 1 + 2 • 6 meses</div>
+                <div class="grid-2" style="margin-top: 32px;">
+                    <div class="box" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+                        <h4 style="color: var(--branco);">Ciclo 1</h4>
+                        <div class="big-number" style="font-size: 56px; color: var(--amarelo);">R$ 140k</div>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 13px;">Fev-Mar • 6-8 semanas</p>
+                    </div>
+                    <div class="box" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+                        <h4 style="color: var(--branco);">Ciclo 2</h4>
+                        <div class="big-number" style="font-size: 56px; color: var(--amarelo);">R$ 240k</div>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 13px;">Abr-Jun • 12 semanas</p>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 24px; background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+                    <h4 style="color: var(--amarelo); margin-bottom: 8px;">Pagamento Mensal</h4>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 16px;"><strong>~R$ 63.300/mês</strong> durante 6 meses</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14: PLATAFORMA -->
+        <section class="screen" data-nav="Plataforma">
+            <div class="screen-content">
+                <div class="screen-number">Uma Visão de Futuro</div>
+                <div style="width: 64px; height: 64px; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center;">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%; fill: none; stroke: var(--verde-sicredi);">
+                        <path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2>Plataforma Índice Cooperativista</h2>
+                <p class="subtitle">Uma possibilidade que pode ser explorada durante o projeto como proof of concept.</p>
+                <div class="optional-border">
+                    <div class="optional-badge">POSSIBILIDADE</div>
+                    <p class="body-text" style="margin-bottom: 20px; font-size: 15px;">
+                        Um <strong>protótipo funcional de ponta a ponta</strong> que centraliza touchpoints da jornada com um Índice Cooperativista individual,
+                        histórico de participação e correlação com indicadores de negócio.
+                    </p>
+                    <p class="body-text" style="font-size: 14px; margin-top: 16px; color: var(--neutro-claro);">
+                        Pode ser desenvolvido em nível de <strong>prototipagem validável</strong> — um proof of concept rodando e pronto,
+                        sem integração aos sistemas Sicredi — permitindo testar a hipótese e validar valor antes de um desenvolvimento completo.
+                    </p>
+                    <p class="body-text" style="font-size: 14px; margin-top: 16px; opacity: 0.8;">
+                        Esta solução pode ser contratada a qualquer momento durante o projeto, conforme faça sentido estratégico.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15: CTA -->
+        <section class="screen" data-nav="Contato">
+            <div class="screen-content">
+                <h2>Vamos construir<br>essa jornada juntos?</h2>
+                <p class="subtitle">Prontos para transformar o cooperativismo em fio condutor da experiência do colaborador Sicredi.</p>
+                <a href="mailto:gui@somospulsar.cc?subject=Proposta Cooperativismo Sicredi" class="cta-button">Agendar Conversa</a>
+                <p style="margin-top: 48px; color: var(--neutro-claro); font-size: 12px; opacity: 0.7;">
+                    Proposta desenvolvida pela Pulsar para o Sicredi • Fevereiro 2026
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Scroll container
+        const scrollContainer = document.getElementById('scroll-container');
+        const screens = document.querySelectorAll('.screen');
+        const navDotsContainer = document.getElementById('nav-dots');
+
+        // Generate nav dots
+        screens.forEach((screen, index) => {
+            const dot = document.createElement('div');
+            dot.className = 'nav-dot';
+            dot.setAttribute('data-label', screen.getAttribute('data-nav') || `Seção ${index + 1}`);
+            dot.addEventListener('click', () => {
+                screens[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            navDotsContainer.appendChild(dot);
+        });
+
+        // Update active dot
+        const updateActiveDot = () => {
+            const scrollPosition = scrollContainer.scrollTop + window.innerHeight / 2;
+            const dots = document.querySelectorAll('.nav-dot');
+
+            screens.forEach((screen, index) => {
+                const screenTop = screen.offsetTop;
+                const screenBottom = screenTop + screen.offsetHeight;
+
+                if (scrollPosition >= screenTop && scrollPosition < screenBottom) {
+                    dots.forEach(d => d.classList.remove('active'));
+                    dots[index].classList.add('active');
+                }
+            });
+        };
+
+        scrollContainer.addEventListener('scroll', updateActiveDot);
+        updateActiveDot();
+
+        // Keyboard navigation (disabled - native scroll snap handles this)
+        // The native scroll-snap-type: y mandatory will handle snapping automatically
+
+        // Smooth scroll enhancement (optional - remove if causing issues)
+        // The native scroll-snap should work without this
+
+        console.log('%c✨ Proposta Pulsar × Sicredi ✨', 'font-size: 18px; color: #3FA110; font-weight: bold;');
+        console.log('%c15 telas • Scroll snap otimizado', 'font-size: 12px; color: #D7E6C8;');
+    </script>
+
+</body>
+</html>
